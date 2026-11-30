@@ -150,11 +150,11 @@ Sau khi chạy chương trình, menu chức năng sẽ hiển thị:
 
 | Vai trò | Nhiệm vụ chính |
 |:---|:---|
-| **Thành viên 1** (Trưởng nhóm) | Thiết kế kiến trúc & Cài đặt toàn bộ mã nguồn C++ |
-| **Thành viên 2** | Kiểm thử các trường hợp biên & Chụp ảnh màn hình minh chứng |
-| **Thành viên 3** | Phân tích giải thuật, vẽ sơ đồ DSLK đôi & Lưu đồ thuật toán |
-| **Thành viên 4** | Soạn thảo Báo cáo Word & Viết mục khai thác AI |
-| **Thành viên 5** | Tạo dữ liệu mẫu, thiết kế Slide & Kịch bản Demo trực tiếp |
+| **Nguyễn Tấn Tài** (Trưởng nhóm) |Tạo source code, nội dung chương IV. Cài đặt và hiện thực |
+| **Ngô Huệ Trân**       | Kiểm thử, nội dung chương V. Kiểm thử và đánh giá                  |
+| **Huỳnh Đặng Anh Thư** | Nội dung I. Giới thiệu đề tài, II. Phân tích bài toán              |
+| **Nguyễn Hải Yến**     | Nội dung III. Thiết kế giải pháp, Phân tích độ phức tạp            |
+| **Nguyễn Thiệu Thịnh** | Nội dung VI.Khai thác và sử dụng AI, VII.Kết quả và đánh giá       |
 
 ---
 
