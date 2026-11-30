@@ -4,10 +4,7 @@
 #include <fstream>
 #include <vector>
 #include <limits>
-
 using namespace std;
-
-
 // 1. CẤU TRÚC DỮ LIỆU
 // Cấu trúc sản phẩm trong kho hàng mẫu
 struct Product {
@@ -16,7 +13,6 @@ struct Product {
     double price;
     int stock;
 };
-
 // Cấu trúc một Node trong Danh Sách Liên Kết Đôi (CartItem)
 struct CartNode {
     string id;         // Mã sản phẩm
@@ -26,33 +22,27 @@ struct CartNode {
 
     CartNode* prev;    // Con trỏ tới phần tử đứng trước
     CartNode* next;    // Con trỏ tới phần tử đứng sau
-
     // Constructor khởi tạo một node mới
     CartNode(string _id, string _name, double _price, int _qty)
         : id(_id), name(_name), price(_price), quantity(_qty), prev(nullptr), next(nullptr) {}
 };
-
 // Lớp Quản lý Giỏ hàng bằng Danh sách liên kết đôi
 class ShoppingCart {
 private:
     CartNode* head;    // Con trỏ trỏ tới đầu danh sách
     CartNode* tail;    // Con trỏ trỏ tới cuối danh sách
     int totalItems;    // Số loại mặt hàng hiện có trong giỏ
-
 public:
     // Khởi tạo giỏ hàng rỗng
     ShoppingCart() : head(nullptr), tail(nullptr), totalItems(0) {}
-
     // Destructor: Giải phóng toàn bộ bộ nhớ Heap khi chương trình kết thúc
     ~ShoppingCart() {
         clearCart();
     }
-
     // Kiểm tra giỏ hàng có rỗng hay không
     bool isEmpty() const {
         return head == nullptr;
     }
-
     // Tìm kiếm một mặt hàng trong giỏ theo Mã sản phẩm (ID)
     CartNode* findItem(const string& id) const {
         CartNode* curr = head;
@@ -64,7 +54,6 @@ public:
         }
         return nullptr;
     }
-
     // Thêm mặt hàng vào giỏ hàng
     void addItem(const string& id, const string& name, double price, int qty) {
         if (qty <= 0) {
@@ -96,7 +85,6 @@ public:
         totalItems++;
         cout << "[+] Da them mat hang [" << name << "] vao gio hang thanh cong!\n";
     }
-
     // Cập nhật số lượng mặt hàng
     bool updateQuantity(const string& id, int newQty) {
         CartNode* item = findItem(id);
@@ -104,12 +92,10 @@ public:
             cout << "[-] Khong tim thay mat hang co ma [" << id << "] trong gio hang!\n";
             return false;
         }
-
         if (newQty <= 0) {
             cout << "[!] So luong <= 0. Tien hanh xoa mat hang khoi gio...\n";
             return removeItem(id);
         }
-
         item->quantity = newQty;
         cout << "[+] Cap nhat so luong cho [" << item->name << "] thanh cong! (So luong moi: " << newQty << ")\n";
         return true;
@@ -122,9 +108,7 @@ public:
             cout << "[-] Khong tim thay mat hang co ma [" << id << "] de xoa!\n";
             return false;
         }
-
         string removedName = curr->name;
-
         // Trường hợp 1: Giỏ hàng chỉ có đúng 1 node duy nhất
         if (head == tail) {
             head = tail = nullptr;
@@ -174,7 +158,7 @@ public:
         }
         return total;
     }
-
+//Step 2
     // Hiển thị giỏ hàng (Hỗ trợ duyệt xuôi head->tail và duyệt ngược tail->head)
     void displayCart(bool reverseOrder = false) const {
         if (isEmpty()) {
@@ -186,9 +170,9 @@ public:
 
         cout << "\n" << string(70, '=') << "\n";
         if (!reverseOrder) {
-            cout << "           CHI TIET GIO HANG (DUYET XUOI: CU -> MOI)                  \n";
+            cout << "           CHI TIET GIO HANG (sap xep theo thu tu: CU -> MOI)                  \n";
         } else {
-            cout << "           CHI TIET GIO HANG (DUYET NGUOC: MOI -> CU)                 \n";
+            cout << "           CHI TIET GIO HANG (sap xep theo thu tu: MOI -> CU)                 \n";
         }
         cout << string(70, '=') << "\n";
         cout << left << setw(8) << "MA SP"
@@ -198,7 +182,7 @@ public:
              << setw(16) << "THANH TIEN (d)" << "\n";
         cout << string(70, '-') << "\n";
 
-        CartNode* curr = (!reverseOrder) ? head : tail;
+        CartNode* curr = (!reverseOrder) ? head : tail; //?head : tail; là toán tử điều kiện nếu reverseOrder là false thì curr = head, nếu true thì curr = tail
         while (curr != nullptr) {
             double subtotal = curr->price * curr->quantity;
             cout << left << setw(8) << curr->id
@@ -233,7 +217,7 @@ public:
         cout << string(55, '-') << "\n";
 
         // Ghi lưu trữ ra file orders.txt
-        ofstream outFile("orders.txt", ios::app);
+        ofstream outFile("orders.txt", ios::app); // Mở file ở chế độ append (thêm vào cuối file)
         if (outFile.is_open()) {
             outFile << "========================================\n";
             outFile << "DON HANG: " << orderId << " | KHACH: " << customerName << "\n";
@@ -263,24 +247,26 @@ public:
             outFile.close();
             cout << "[+] Da luu thong tin don hang vao file 'orders.txt'!\n";
         }
-
         // Sau khi đặt hàng thành công, dọn sạch giỏ
         clearCart();
         cout << "[+] Don hang da duoc tao thanh cong! Gio hang da duoc lam rong.\n";
     }
 };
-
-// ==========================================
 // 2. KHO HÀNG MẪU & CÁC HÀM TIỆN ÍCH
-// ==========================================
-
 // Danh mục các sản phẩm mẫu có sẵn
 vector<Product> catalog = {
     {"SP01", "Chuot Logitech G102", 400000, 20},
     {"SP02", "Ban phim co Akko 3087", 950000, 15},
     {"SP03", "Tai nghe Gaming HyperX", 1200000, 10},
     {"SP04", "Lot chuot Gaming RGB", 150000, 50},
-    {"SP05", "Gia do Laptop nhom", 250000, 30}
+    {"SP05", "Gia do Laptop nhom", 250000, 30},
+    {"SP06", "Man hinh Dell 24 inch", 3500000, 8},
+    {"SP07", "USB 3.0 Kingston 32GB", 200000, 40},
+    {"SP08", "O cung SSD Samsung 500GB", 1800000, 12},
+    {"SP09", "Nguon may tinh Corsair", 2200000, 5},
+    {"SP10", "Card do hoa NVIDIA GTX1650", 4500000, 7},
+    {"SP11", "Bo nhom RAM 16GB DDR4", 1500000, 10},
+    {"SP12", "Bo may tinh HP Pavilion", 12000000, 3}
 };
 
 // Hiển thị danh mục sản phẩm của cửa hàng
@@ -324,19 +310,12 @@ int inputInteger(const string& prompt) {
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
     }
 }
-
 // 3. CHƯƠNG TRÌNH CHÍNH (MENU ĐIỀU KHIỂN)
 
 int main() {
     ShoppingCart cart;
     int choice;
     int orderCounter = 1001;
-
-    cout << "\n=======================================================\n";
-    cout << "   CHUONG TRINH QUAN LY GIO HANG TRUC TUYEN (C++)      \n";
-    cout << "   Mon hoc: Cau truc Du lieu va Giai thuat             \n";
-    cout << "=======================================================\n";
-
     do {
         cout << "\n--------------- MENU CHUC NANG ----------------\n";
         cout << "1. Xem danh muc san pham cua cua hang\n";
@@ -351,9 +330,8 @@ int main() {
         cout << "-----------------------------------------------\n";
         
         choice = inputInteger(">> Vui long chon chuc nang (0-8): ");
-
         switch (choice) {
-            case 1: {
+            case 1:{
                 displayCatalog();
                 break;
             }
@@ -394,7 +372,18 @@ int main() {
                 cout << "\n>> Nhap ma SP can cap nhat so luong: ";
                 string pid;
                 cin >> pid;
+                if(cart.findItem(pid) == nullptr) {
+                    cout << "[-] Khong tim thay mat hang co ma [" << pid << "] trong gio hang!\n";
+                    break;
+                }
                 int newQty = inputInteger(">> Nhap so luong moi (nhap 0 de xoa): ");
+                if (newQty > 0) {
+                    const Product* prod = findProductInCatalog(pid);
+                    if (prod != nullptr && newQty > prod->stock) {
+                        cout << "[-] So luong moi vuot qua ton kho hien co (" << prod->stock << ")!\n";
+                        break;
+                    }
+                }
                 cart.updateQuantity(pid, newQty);
                 break;
             }
@@ -412,7 +401,7 @@ int main() {
             }
             case 7: {
                 if (cart.isEmpty()) {
-                    cout << "[-] Gio hang da dang trong san roi!\n";
+                    cout << "[-] Gio hang cua ban dang trong\n";
                     break;
                 }
                 cout << ">> Ban co chac chan muon xoa sach gio hang khong? (1: Co / 0: Huy): ";
